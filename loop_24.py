@@ -68,4 +68,4 @@ for x in range(2,5): # 5 exclude
 # second <  last point
 # increse value
 for x in range(2,10,3):
-   print(x)
+   print(x)# 2,5,8
