@@ -64,7 +64,36 @@ def insert_new_user(user:User):
 
 @app.put('/')
 def update_user(id:int,user:User):
-    pass
+    try:
+        cursor = db.cursor(dictionary=True)
+        query = """
+            UPDATE users set name = %s , password = %s, email = %s,
+            mobile = %s WHERE id = %s
+        """
+        values =[
+            user.name,
+            user.password,
+            user.email,
+            user.mobile,
+            id
+        ]
+        cursor.execute(query,values)
+        db.commit()
+        if cursor.rowcount == 0:
+            return {
+                "message":"User not found!"
+            }
+        return {
+            "message":"User Updated successfully!"
+        }
+    except Exception as e:
+        db.rollback()
+        return {
+            "message":"Something went wrong!",
+            "error":str(e)
+        }
+    finally:
+        cursor.close()
 
 
 
