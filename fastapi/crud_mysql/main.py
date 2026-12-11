@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-# config BaseModel
+# config BaseModelda
 class User(BaseModel):
     name:str
     password:str
